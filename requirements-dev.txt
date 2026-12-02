@@ -7,3 +7,4 @@ pytest-cov
 playwright
 # Step 2.3: evaluates the state machine's JSONata expressions (the FulfillItems summary) in unit tests
 jsonata-python==0.7.1
+matplotlib>=3.8        # scripts/evidence_images.py (scale-evidence charts)

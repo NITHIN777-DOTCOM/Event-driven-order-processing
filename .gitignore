@@ -35,3 +35,8 @@ docs/RESUME.md
 docs/interview-prep.md
 docs/progress.md
 docs/teardown.md
+
+# Scale-evidence console screenshots (may show account details): kept local + backed up
+# to the private notes repo, never committed here.
+docs/evidence/screenshots/**/*.png
+docs/evidence/screenshots/MANUAL-SCREENSHOTS-TODO.md
