@@ -88,6 +88,7 @@ export default function () {
   const buyer = BUYERS[exec.scenario.iterationInTest % BUYERS.length];
   const { kind, body } = order();
   body.customerName = `Load ${run.runId}`; // the report finds this run's orders by it
+  if (__ENV.CHAOS_RUN) body.chaosRun = __ENV.CHAOS_RUN; // scale Phase 2: only orders carrying this id get faults
   const res = http.post(URL, JSON.stringify(body), {
     headers: { "Content-Type": "application/json", Authorization: buyer.token, "Idempotency-Key": crypto.randomUUID() },
     tags: { name: "POST /orders", kind },
