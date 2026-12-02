@@ -28,9 +28,24 @@ const throttled = new Counter("orders_throttled"); // 429 from the stage's rate 
 const failed = new Counter("orders_failed"); // anything else (4xx/5xx/network)
 const acceptLatency = new Trend("accept_latency", true); // API latency of accepted requests only
 
+// Optional fixed-size profile for the scale-evidence runs (default above stays the step 3.3 ramp):
+//   k6 run -e ORDERS=5000 -e RATE=22 ... loadtest/k6/orders.js
+// offers RATE orders/s at a constant arrival rate until ORDERS attempts have been made (duration = ORDERS / RATE).
+// Keep RATE below 25: every order also costs one DemoPay webhook call against the same 50 req/s stage limit.
+const FIXED = __ENV.ORDERS ? { orders: Number(__ENV.ORDERS), rate: Number(__ENV.RATE || 22) } : null;
+
+const fixedScenario = FIXED && {
+  executor: "constant-arrival-rate",
+  rate: FIXED.rate,
+  timeUnit: "1s",
+  duration: `${Math.ceil(FIXED.orders / FIXED.rate)}s`,
+  preAllocatedVUs: 100,
+  maxVUs: 400,
+};
+
 export const options = {
   scenarios: {
-    orders: {
+    orders: fixedScenario || {
       executor: "ramping-arrival-rate",
       startRate: 5,
       timeUnit: "1s",

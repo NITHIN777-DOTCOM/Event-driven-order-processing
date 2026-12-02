@@ -117,8 +117,12 @@ STATE_ENTERED_RULE = ("billed transitions per order = number of *StateEntered ev
 
 
 def mask(text: str) -> str:
-    """Hide anything that looks like an AWS account ID (12 digits not part of a longer number)."""
-    return re.sub(r"(?<!\d)\d{12}(?!\d)", "************", text)
+    """Hide anything that looks like an AWS account ID (12 digits not part of a longer number).
+
+    Digits right after a decimal point are a float's fraction (e.g. 14954.000000000002), never an account ID:
+    masking them would also break the JSON output.
+    """
+    return re.sub(r"(?<![\d.])\d{12}(?!\d)", "************", text)
 
 
 def parse_time(value: str) -> datetime:
@@ -557,6 +561,8 @@ def self_test() -> int:
     if transitions_from_history(history) != (4, 1):
         failures.append(f"transitions_from_history: got {transitions_from_history(history)}, want (4, 1)")
     # Account IDs are masked, other numbers are not.
+    if mask("14954.000000000002") != "14954.000000000002":
+        failures.append("mask() masked the fraction of a float")
     if mask("arn:aws:states:ap-south-1:123456789012:x 1234567890123 42") != "arn:aws:states:ap-south-1:************:x 1234567890123 42":
         failures.append("mask() did not mask exactly the 12-digit account ID")
     # Pricing API parser: skips the free tier, matches the usagetype regex.

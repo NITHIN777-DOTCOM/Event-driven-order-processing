@@ -1,0 +1,131 @@
+{
+  "runId": "LT-f2f1c885",
+  "start": "2026-12-02T14:21:53.271000+00:00",
+  "end": "2026-12-02T14:25:39.879000+00:00",
+  "orders": 5017,
+  "k6": {
+    "attempts": 5017,
+    "accepted": 5017,
+    "throttled429": 0,
+    "failed": 0,
+    "acceptLatencyMs": {
+      "avg": 303.5,
+      "med": 300.6,
+      "p(90)": 324.8,
+      "p(95)": 332.2,
+      "p(99)": 350.0,
+      "max": 1221.1
+    }
+  },
+  "throughput": {
+    "sustained3minPerS": 22.2,
+    "peak10sPerS": 25.1
+  },
+  "completionS": {
+    "normal": {
+      "p50": 4.7,
+      "p95": 6.0,
+      "max": 11.7,
+      "n": 4038
+    },
+    "all": {
+      "p50": 4.7,
+      "p95": 6.1,
+      "max": 12.7,
+      "n": 5017
+    },
+    "partial": {
+      "p50": 4.9,
+      "p95": 6.4,
+      "max": 11.8,
+      "n": 483
+    },
+    "declined": {
+      "p50": 4.7,
+      "p95": 6.0,
+      "max": 12.7,
+      "n": 496
+    }
+  },
+  "outcomes": {
+    "declined->FAILED": 496,
+    "normal->COMPLETED": 4038,
+    "partial->PARTIALLY_FULFILLED": 483
+  },
+  "offPath": [],
+  "offPathCount": 0,
+  "money": {
+    "debits": "2693150",
+    "credits": "146910",
+    "net": "2546240",
+    "fulfilled": "2546240",
+    "lost": "0",
+    "mismatches": []
+  },
+  "failureReasons": {
+    "PaymentDeclined: Card declined by issuer (simulated)": 496
+  },
+  "unexpectedDeclines": [],
+  "unexpectedDeclineCount": 0,
+  "notTerminal": 0,
+  "before": {
+    "dlq": {
+      "orders": 0,
+      "outbox": 0,
+      "psp": 0
+    },
+    "auditor": {
+      "violations": 0,
+      "stuck": 0,
+      "orders": null,
+      "seconds": 42.1,
+      "error": null
+    }
+  },
+  "after": {
+    "dlq": {
+      "orders": 0,
+      "outbox": 0,
+      "psp": 0
+    },
+    "auditor": {
+      "violations": 0,
+      "stuck": 0,
+      "orders": null,
+      "seconds": 45.8,
+      "error": null
+    }
+  },
+  "cloudwatch": {
+    "lambdaConcurrencyPeak": 60.0,
+    "lambdaThrottles": 0.0,
+    "lambdaErrorsAccount": 483.0,
+    "sfnStartedPerMinutePeak": 1321.0,
+    "sfnStartedPerMinute": [
+      174,
+      1318,
+      1321,
+      1320,
+      884
+    ],
+    "sfnFailed": 496.0,
+    "sfnThrottled": 0.0,
+    "apiRequestsPerMinute": [
+      129,
+      216,
+      2720,
+      2639,
+      2645,
+      1845
+    ],
+    "api4xx": 0.0,
+    "api5xx": 0.0,
+    "functionErrors": {
+      "fulfill-item": {
+        "errors": 483,
+        "throttles": 0
+      }
+    }
+  },
+  "errorRate": 0.0
+}
